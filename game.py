@@ -3,12 +3,12 @@ from sqlite3 import connect
 
 import pygame as pg
 
-from blocks import Ladder, Rope, FakeBlock, Gold
-from button import Button, dist
-from enemy import Enemy1
-from player import Player
-from field import Field
-from consts import FPS, GLOBAL_OFFSET_X, GLOBAL_OFFSET_Y, BG_OFFSET_X, BG_OFFSET_Y, MENU_BTN_SIZE, START_BTN_POS, \
+from .blocks import Ladder, Rope, FakeBlock, Gold
+from .button import Button, dist
+from .enemy import Enemy1
+from .player import Player
+from .field import Field
+from .consts import FPS, GLOBAL_OFFSET_X, GLOBAL_OFFSET_Y, BG_OFFSET_X, BG_OFFSET_Y, MENU_BTN_SIZE, START_BTN_POS, \
     RECORDS_BTN_POS, EXIT_BTN_POS, W, H, RECORDS_OK_BTN_POS, LEVELS_PLAY_BTN_POS, LEVELS_EXIT_BTN_POS, N_LEVELS, \
     LEVELS_W, LEVELS_POS, FRAME_W, LEVELS_MARGIN, START_N_FRAMES, GAME_OVER_FRAMES, RECORDS_COLOR, RECORDS_NUM_POS, \
     RECORDS_HOR_MARGIN, RECORDS_VER_MARGIN, RECORDS_SCORE_POS, END_TEXT_COLOR, END_TEXT1_POS, END_TEXT2_POS, \
@@ -17,7 +17,7 @@ from consts import FPS, GLOBAL_OFFSET_X, GLOBAL_OFFSET_Y, BG_OFFSET_X, BG_OFFSET
     START_TEXT_COLOR, DIED_N_FRAMES, PAUSE_BTN_CONTINUE_POS, PAUSE_BTN_H, PAUSE_BTN_RESTART_POS, \
     PAUSE_BTN_EXIT_POS, PAUSE_N_FRAMES, PAUSE_BG_COLOR, PAUSE_BG_ALPHA, BLACK, PAUSE_STRIPE_H, \
     EXIT_DOOR_OPENED_N_FRAMES, EXIT_DOOR_OPENED_POS, WHITE, GOLD_COUNT_POS, GOLD_COUNT_TEXT_DY
-from camera import Camera
+from .camera import Camera
 
 
 def load_level_music(level):

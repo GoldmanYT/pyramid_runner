@@ -1,7 +1,7 @@
 import pygame as pg
-from blocks import Block, Ladder, Rope, Gold, Decoration, Entrance, Exit, AnimatedDecoration, Spawner, FakeBlock, Null
-from background import Background
-from enemy import Enemy1, Enemy2
+from .blocks import Block, Ladder, Rope, Gold, Decoration, Entrance, Exit, AnimatedDecoration, Spawner, FakeBlock, Null
+from .background import Background
+from .enemy import Enemy1, Enemy2
 
 
 class Field:

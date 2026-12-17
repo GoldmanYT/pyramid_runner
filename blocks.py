@@ -1,4 +1,4 @@
-from consts import A, DOOR_CROP_H
+from .consts import A, DOOR_CROP_H
 
 
 class TexturedBlock:

@@ -1,6 +1,5 @@
 import pygame as pg
-from consts import MENU_BTN_SIZE
-
+from .consts import MENU_BTN_SIZE
 
 pg.init()
 

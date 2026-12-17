@@ -1,6 +1,5 @@
-import pygame as pg
-from blocks import Block, Ladder, Rope
-from consts import A, N_ANIMS
+from .blocks import Block, Ladder, Rope
+from .consts import A, N_ANIMS
 
 
 class Entity:
@@ -205,7 +204,7 @@ class Entity:
             self.x += self.step_x // self.n_steps
             self.step_x %= self.n_steps
             dy = ((self.step_y + self.n_steps // 2) // self.n_steps * 2 - 1) * \
-                min(ver_speed, self.n_steps - self.step_y, self.step_y)
+                 min(ver_speed, self.n_steps - self.step_y, self.step_y)
             self.step_y += dy
             self.y += self.step_y // self.n_steps
             self.step_y %= self.n_steps
@@ -214,7 +213,7 @@ class Entity:
             self.y += self.step_y // self.n_steps
             self.step_y %= self.n_steps
             dx = ((self.step_x + self.n_steps // 2) // self.n_steps * 2 - 1) * \
-                min(hor_speed, self.n_steps - self.step_x, self.step_x)
+                 min(hor_speed, self.n_steps - self.step_x, self.step_x)
             self.step_x += dx
             self.x += self.step_x // self.n_steps
             self.step_x %= self.n_steps
