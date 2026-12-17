@@ -22,8 +22,8 @@ from camera import Camera
 
 def load_level_music(level):
     d = {
-        0: 'data/music1.ogg',
-        1: 'data/music2.ogg',
+        0: 'data/music1.mp3',
+        1: 'data/music2.mp3',
         2: 'data/music3.mp3'
     }
     pg.mixer.music.load(d.get(level, d[0]))
@@ -36,7 +36,7 @@ def load_main_menu_music():
 
 
 def load_levels_music():
-    pg.mixer.music.load('data/levels_music.ogg')
+    pg.mixer.music.load('data/levels_music.mp3')
     pg.mixer.music.play(-1)
 
 
@@ -46,17 +46,17 @@ def load_game_over_music():
 
 
 def load_end_music():
-    pg.mixer.music.load('data/end_music.ogg')
+    pg.mixer.music.load('data/end_music.mp3')
     pg.mixer.music.play(-1)
 
 
 def load_records_music():
-    pg.mixer.music.load('data/records_music.ogg')
+    pg.mixer.music.load('data/records_music.mp3')
     pg.mixer.music.play(-1)
 
 
 def load_start_music():
-    pg.mixer.music.load('data/start_music.ogg')
+    pg.mixer.music.load('data/start_music.mp3')
     pg.mixer.music.play()
 
 
@@ -70,8 +70,8 @@ class Game:
         cur = self.connection.cursor()
         self.level_paths = dict(cur.execute('''SELECT id, path FROM levels'''))
 
-        self.full_screen = True
-        self.screen = pg.display.set_mode((w, h), pg.FULLSCREEN)
+        self.full_screen = False
+        self.screen = pg.display.set_mode((w, h))  # , pg.FULLSCREEN)
         pg.display.set_icon(pg.image.load('data/game.ico'))
         pg.display.set_caption('Тайны пирамид')
         self.game_runs = False
@@ -257,20 +257,20 @@ class Game:
             self.screen.blit(self.exit_opened, EXIT_DOOR_OPENED_POS)
 
     def load_sounds(self):
-        self.block_dig = pg.mixer.Sound('data/block_dig.ogg')
+        self.block_dig = pg.mixer.Sound('data/block_dig.wav')
         self.block_restore = pg.mixer.Sound('data/block_restore.wav')
         self.click = pg.mixer.Sound('data/click.wav')
         self.door_close = pg.mixer.Sound('data/door_closed.wav')
         self.door_open = pg.mixer.Sound('data/door_opened.wav')
         self.enemy_died = pg.mixer.Sound('data/enemy_died.wav')
         self.exit_door_opened = pg.mixer.Sound('data/exit_door_opened.wav')
-        self.falling = pg.mixer.Sound('data/falling.ogg')
-        self.gold1 = pg.mixer.Sound('data/gold1.ogg')
-        self.gold2 = pg.mixer.Sound('data/gold2.ogg')
+        self.falling = pg.mixer.Sound('data/falling.wav')
+        self.gold1 = pg.mixer.Sound('data/gold1.wav')
+        self.gold2 = pg.mixer.Sound('data/gold2.wav')
         self.laddering = pg.mixer.Sound('data/laddering.wav')
-        self.level_completed = pg.mixer.Sound('data/level_completed.ogg')
+        self.level_completed = pg.mixer.Sound('data/level_completed.wav')
         self.level_select = pg.mixer.Sound('data/level_select.wav')
-        self.pause_click = pg.mixer.Sound('data/pause_click.ogg')
+        self.pause_click = pg.mixer.Sound('data/pause_click.wav')
         self.player_died = pg.mixer.Sound('data/player_died.wav')
         self.roping = pg.mixer.Sound('data/roping.wav')
         self.steps = pg.mixer.Sound('data/steps.wav')
@@ -900,10 +900,11 @@ class Game:
             return
         self.player.draw(
             self.screen, x * self.a + step_x * self.a // self.player.n_steps + GLOBAL_OFFSET_X + camera_x +
-            (self.win or not self.can_move) * BG_OFFSET_X,
-            (self.field.h - y - 1) * self.a - step_y * self.a // self.player.n_steps + GLOBAL_OFFSET_Y + camera_y +
-            (self.win or not self.can_move) * BG_OFFSET_Y,
-            not self.paused and self.player.alive and not self.win
+                         (self.win or not self.can_move) * BG_OFFSET_X,
+                         (
+                                 self.field.h - y - 1) * self.a - step_y * self.a // self.player.n_steps + GLOBAL_OFFSET_Y + camera_y +
+                         (self.win or not self.can_move) * BG_OFFSET_Y,
+                         not self.paused and self.player.alive and not self.win
         )
         if self.win:
             self.exit.draw_door(self.screen, *self.exit_door_pos)
