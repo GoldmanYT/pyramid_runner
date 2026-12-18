@@ -6,6 +6,7 @@ class Entity:
     def __init__(self, x, y, speed=5500, n_steps=203500, field=None, image=None, entities=None):
         if speed > n_steps:
             raise ValueError('Скорость не может быть больше количества шагов')
+
         self.image = image
         self.x, self.y = x, y
         self.ver_speed = speed
