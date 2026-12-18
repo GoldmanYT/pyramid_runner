@@ -24,7 +24,4 @@ jobs:
           SDL_VIDEODRIVER: dummy
           SDL_AUDIODRIVER: dummy
         run: |
-          pytest test_entities.py \
-            --benchmark-only \
-            --benchmark-compare=0001 \
-            --benchmark-compare-fail=mean:10%
+          pytest test_entities.py --benchmark-only --benchmark-compare=0001 --benchmark-compare-fail=mean:10%
