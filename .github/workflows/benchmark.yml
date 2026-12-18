@@ -2,10 +2,6 @@ name: Performance Benchmarks
 
 on:
   pull_request:
-    paths:
-      - "./**"
-      - "test_entities.py"
-      - ".benchmarks/**"
 
 jobs:
   benchmark:
