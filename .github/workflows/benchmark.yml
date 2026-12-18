@@ -3,7 +3,7 @@ name: Performance Benchmarks
 on:
   pull_request:
     paths:
-      - "pyramid_runner/**"
+      - "./**"
       - "test_entities.py"
       - ".benchmarks/**"
 
