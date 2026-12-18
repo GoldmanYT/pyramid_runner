@@ -68,6 +68,9 @@ class Enemy(Entity):
         return not isinstance(self.field[y][x], Block)
 
     def move_to_player(self, player):
+        # testing performance regression
+        import time
+        time.sleep(0.001)
         if self.w == 0 == self.h:
             raise ValueError('Нет поля')
         x, y = self.pos()
