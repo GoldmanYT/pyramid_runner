@@ -27,24 +27,32 @@ class Field:
         self.background = None
         self.enemies = []
         self.spawners = []
+        self.images = None
 
         if filename is not None:
+            self.load_images()
             self.decode(filename)
+
+    def load_images(self):
+        if self.images is not None:
+            return
+
+        self.images = {}
+        with open('data/images.txt') as f:
+            for s in f.readlines():
+                item, *ims = s.split()
+                self.images[item] = [pg.image.load(img_name).convert_alpha() for img_name in ims]
 
     def decode(self, filename):
         items = [Block, Ladder, Rope, Gold, Decoration, Entrance, Exit, AnimatedDecoration, Spawner, FakeBlock, Enemy1,
                  Enemy2, Background, Null]
-        images = {}
-        with open('data/images.txt') as f:
-            for s in f.readlines():
-                item, *ims = s.split()
-                images[item] = [pg.image.load(img_name).convert_alpha() for img_name in ims]
+        self.load_images()
 
         with open(filename + '.txt') as f:
             self.w, self.h = map(int, f.readline().split())
             s = f.readline().strip()
             if s:
-                self.background = Background(image=images.get('Background')[0], crop_index=int(s))
+                self.background = Background(image=self.images.get('Background')[0], crop_index=int(s))
 
         self.field = [[None] * self.w for _ in range(self.h)]
         self.background_field = [[None] * self.w for _ in range(self.h)]
@@ -100,19 +108,19 @@ class Field:
             for pos in row:
                 if pos is not None:
                     if isinstance(pos, Block) and pos.diggable:
-                        pos.image = images.get(pos.__class__.__name__)[1]
+                        pos.image = self.images.get(pos.__class__.__name__)[1]
                     else:
-                        pos.image = images.get(pos.__class__.__name__)[0]
+                        pos.image = self.images.get(pos.__class__.__name__)[0]
         for row in self.background_field:
             for pos in row:
                 if pos is not None:
-                    pos.image = images.get(pos.__class__.__name__)[0]
+                    pos.image = self.images.get(pos.__class__.__name__)[0]
         for row in self.foreground_field:
             for pos in row:
                 if pos is not None:
-                    pos.image = images.get(pos.__class__.__name__)[0]
+                    pos.image = self.images.get(pos.__class__.__name__)[0]
         for enemy in self.enemies:
-            enemy.image = images.get(enemy.__class__.__name__)[0]
+            enemy.image = self.images.get(enemy.__class__.__name__)[0]
             enemy.field = self.field
             enemy.entities = self.enemies
 
