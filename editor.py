@@ -1,9 +1,9 @@
 import pygame as pg
-from .blocks import Block, Ladder, Rope, Gold, Decoration, AnimatedDecoration, Entrance, Exit, Spawner, FakeBlock, Null
-from .background import Background
-from .enemy import Enemy1, Enemy2
+from blocks import Block, Ladder, Rope, Gold, Decoration, AnimatedDecoration, Entrance, Exit, Spawner, FakeBlock, Null
+from background import Background
+from enemy import Enemy1, Enemy2
 from copy import deepcopy
-from .consts import A, BG_H
+from consts import A, BG_H
 
 
 def draw(item, x, y, t=True, offset=False):

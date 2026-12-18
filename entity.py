@@ -1,5 +1,5 @@
-from .blocks import Block, Ladder, Rope
-from .consts import A, N_ANIMS
+from blocks import Block, Ladder, Rope
+from consts import A, N_ANIMS
 
 
 class Entity:

@@ -1,4 +1,4 @@
-from .consts import BG_W, BG_H
+from consts import BG_W, BG_H
 
 
 class Background:

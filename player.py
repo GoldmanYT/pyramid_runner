@@ -1,5 +1,5 @@
-from .entity import Entity
-from .blocks import Block, Gold, Entrance, Exit, Spawner, Decoration, AnimatedDecoration
+from entity import Entity
+from blocks import Block, Gold, Entrance, Exit, Spawner, Decoration, AnimatedDecoration
 
 
 class Player(Entity):

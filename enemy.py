@@ -1,5 +1,5 @@
-from .blocks import Block, Ladder, Rope
-from .entity import Entity
+from blocks import Block, Ladder, Rope
+from entity import Entity
 
 
 class Enemy(Entity):
