@@ -21,18 +21,23 @@ class Enemy(Entity):
     def check_state(self):
         if self.last_direction in ('left', 'right'):
             self.sprite_direction = self.last_direction[0]
+
         if not self.is_standing():
             return f'falling_{self.sprite_direction}'
+
         inside = self.inside()
         under = self.under()
         if isinstance(inside, Rope) and not self.step_y:
             return f'roping_{self.sprite_direction}'
+
         if (isinstance(inside, Ladder) or isinstance(under, Ladder) or
             isinstance(inside, Block) and not self.stop_time) and \
                 self.last_direction in ('up', 'down'):
             return f'laddering_{self.sprite_direction}'
+
         if self.direction in ('left', 'right') and self.moved:
             return f'going_{self.sprite_direction}'
+
         return f'standing_{self.sprite_direction}'
 
     def set_field(self, field):
