@@ -1,0 +1,33 @@
+name: Performance Benchmarks
+
+on:
+  pull_request:
+    paths:
+      - "pyramid_runner/**"
+      - "test_entities.py"
+      - "test_field.py"
+      - ".benchmarks/**"
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          pip install pytest pytest-benchmark pygame-ce
+
+      - name: Run benchmarks
+        env:
+          SDL_VIDEODRIVER: dummy
+          SDL_AUDIODRIVER: dummy
+        run: |
+          pytest test_entities.py \
+            --benchmark-only \
+            --benchmark-compare=0001 \
+            --benchmark-compare-fail=mean:10%
