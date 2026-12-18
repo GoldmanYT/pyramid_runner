@@ -40,10 +40,12 @@ class Button:
 class RoundButton(Button):
     def update(self, x, y, clicked):
         cursor_hovered = dist(self.x + self.r, self.y + self.r, x, y) <= self.r
+
         if cursor_hovered and self.opacity < 255:
             self.opacity += self.v
         elif not cursor_hovered and self.opacity > 128:
             self.opacity -= self.v
         if clicked and cursor_hovered:
             return True
+
         return False
