@@ -97,11 +97,7 @@ background = None
 
 s = input('Открыть? ')
 if s == 'open':
-    file_name = input('Введите имя файла: ')
-    with open('levels/' + file_name) as f:
-        exec(f.read().replace('self.', ''))
-    if background is not None:
-        background = background.crop_index
+    raise NotImplementedError('Функция не реализована')
 else:
     w, h = map(int, input('w h: ').split())
 
